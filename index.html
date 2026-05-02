@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Historia Universal y del Perú</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Boogaloo&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-pastel: #A2D2FF;
+            --rosa-pastel: #FFC8DD;
+            --lila-pastel: #CDB4DB;
+            --verde-pastel: #BEE1E6;
+            --crema: #FAF9F6;
+            --texto: #525252;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--crema);
+            color: var(--texto);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--azul-pastel);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 8px solid var(--rosa-pastel);
+        }
+
+        h1 { font-family: 'Boogaloo', cursive; font-size: 4rem; color: white; margin: 0; letter-spacing: 2px; }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        /* Introducción: El problema del interés */
+        .intro-section {
+            background: white;
+            padding: 30px;
+            border-radius: 40px;
+            border: 4px dashed var(--lila-pastel);
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        /* Menú de Stickers */
+        .menu-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .sticker-card {
+            background: white;
+            border: 4px solid var(--azul-pastel);
+            border-radius: 30px;
+            padding: 20px;
+            width: 320px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 10px 10px 0px var(--azul-pastel);
+            text-align: center;
+        }
+
+        .sticker-card:hover {
+            transform: rotate(-3deg) translateY(-10px);
+            box-shadow: 15px 15px 0px var(--rosa-pastel);
+            border-color: var(--rosa-pastel);
+        }
+
+        .sticker-card img { width: 100%; border-radius: 20px; height: 200px; object-fit: cover; }
+
+        /* Secciones de Contenido */
+        .history-panel {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            margin-top: 40px;
+            border: 6px solid var(--lila-pastel);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .image-caption { width: 100%; border-radius: 20px; margin: 20px 0; }
+
+        /* Quiz Estilo Moderno */
+        .quiz-box {
+            background: var(--verde-pastel);
+            padding: 40px;
+            border-radius: 40px;
+            margin-top: 60px;
+        }
+
+        .option-btn {
+            display: block; width: 100%; padding: 15px; margin: 10px 0;
+            border: none; background: white; border-radius: 50px;
+            font-family: 'Quicksand'; font-weight: bold; cursor: pointer;
+        }
+
+        .option-btn:hover { background: var(--azul-pastel); color: white; }
+
+        .btn-back { background: var(--lila-pastel); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Explora el Pasado</h1>
+    <p>Aprende Historia del Mundo y del Perú con estilo</p>
+</header>
+
+<div class="container">
+    
+    <!-- Resumen sobre el desinterés estudiantil -->
+    <section class="intro-section">
+        <h2>¿Por qué nos cuesta estudiar Historia?</h2>
+        <p>Muchos estudiantes sienten falta de motivación porque perciben la historia como una memorización de datos sin conexión con su vida actual. El bajo rendimiento suele venir de la dificultad para comprender los procesos sociales detrás de los nombres y fechas[cite: 1]. ¡Aquí lo haremos interactivo y visual!</p>
+    </section>
+
+    <!-- Opciones principales -->
+    <div class="menu-grid">
+        <div class="sticker-card" onclick="openSection('universal')">
+            <img src="https://images.unsplash.com/photo-1464802686167-b939a67e06a1?auto=format&fit=crop&w=500" alt="Universo">
+            <h3>Historia Universal</h3>
+            <p>Desde el origen del cosmos hasta la edad moderna.</p>
+        </div>
+
+        <div class="sticker-card" onclick="openSection('peru')">
+            <img src="https://images.unsplash.com/photo-1587547131116-a0655a526190?auto=format&fit=crop&w=500" alt="Machu Picchu">
+            <h3>Historia del Perú</h3>
+            <p>Nuestras grandes civilizaciones y héroes.</p>
+        </div>
+    </div>
+
+    <!-- Contenido: Universal -->
+    <div id="universal" class="history-panel">
+        <h2>🌌 Historia Universal: El Comienzo</h2>
+        <p>Todo se originó con el <b>Big Bang</b> hace aproximadamente 13,800 millones de años, creando el tiempo y el espacio. La historia universal estudia cómo la humanidad pasó de ser nómada a construir imperios en Mesopotamia, Grecia y Roma.</p>
+        <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=800" class="image-caption" alt="Galaxia real">
+        <p>A través de los siglos, hemos vivido revoluciones industriales y tecnológicas que han cambiado nuestra forma de vivir en el planeta.</p>
+        <button class="btn-back" onclick="closeSection('universal')">Volver al menú</button>
+    </div>
+
+    <!-- Contenido: Perú -->
+    <div id="peru" class="history-panel">
+        <h2>🇵🇪 Historia del Perú: Grandeza Milenaria</h2>
+        <p>Nuestra historia inició hace miles de años con <b>Caral</b>, la civilización más antigua de América. Más adelante, el <b>Imperio de los Incas</b> unificó los Andes con una ingeniería increíble.</p>
+        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800" class="image-caption" alt="Machu Picchu Real">
+        <p>Tras la conquista, el Perú luchó por su libertad, logrando la <b>Independencia en 1821</b>, un suceso clave que define nuestra identidad actual como nación soberana.</p>
+        <button class="btn-back" onclick="closeSection('peru')">Volver al menú</button>
+    </div>
+
+    <!-- Quiz de 10 preguntas -->
+    <div class="quiz-box">
+        <h2 style="text-align: center;">🏆 Gran Quiz Histórico</h2>
+        <div id="quiz-ui">
+            <p id="question" style="font-size: 1.2rem; font-weight: bold;"></p>
+            <div id="options"></div>
+        </div>
+    </div>
+
+    <p style="text-align: center; color: #999; margin-top: 50px; font-size: 0.8rem;">
+        Proyecto Educativo - Referencia: CLASE_9_GUIA_PARA_ELABORAR_PPT.pptx
+    </p>
+</div>
+
+<script>
+    function openSection(id) {
+        document.getElementById('universal').style.display = 'none';
+        document.getElementById('peru').style.display = 'none';
+        const el = document.getElementById(id);
+        el.style.display = 'block';
+        window.scrollTo(0, el.offsetTop - 50);
+    }
+
+    function closeSection(id) {
+        document.getElementById(id).style.display = 'none';
+        window.scrollTo(0, 500);
+    }
+
+    // Banco de 10 preguntas mixtas
+    const questions = [
+        { q: "¿Cómo se llama la teoría del origen del universo?", a: ["Big Bang", "Evolución", "Cuerdas"], c: 0 },
+        { q: "¿Civilización más antigua de América (en Perú)?", a: ["Inca", "Caral", "Moche"], c: 1 },
+        { q: "¿En qué año se independizó el Perú?", a: ["1810", "1821", "1824"], c: 1 },
+        { q: "¿Cuál fue la capital del Imperio Inca?", a: ["Lima", "Trujillo", "Cusco"], c: 2 },
+        { q: "¿Qué invento dio inicio a la Edad Moderna?", a: ["Internet", "Imprenta", "Fuego"], c: 1 },
+        { q: "¿Quién proclamó la independencia del Perú?", a: ["Bolívar", "San Martín", "Ramón Castilla"], c: 1 },
+        { q: "¿En qué continente surgieron las primeras civilizaciones?", a: ["Europa", "Asia", "América"], c: 1 },
+        { q: "¿Qué eran los Quipus?", a: ["Armas", "Instrumentos musicales", "Sistema de nudos y cuentas"], c: 2 },
+        { q: "¿Qué suceso marcó el fin de la prehistoria?", a: ["Escritura", "Agricultura", "Rueda"], c: 0 },
+        { q: "¿Cuál es nuestro símbolo patrio que tiene un árbol?", a: ["Bandera", "Escudo Nacional", "Himno"], c: 1 }
+    ];
+
+    let current = 0;
+
+    function loadQuiz() {
+        const data = questions[current];
+        document.getElementById('question').innerText = (current + 1) + ". " + data.q;
+        let html = "";
+        data.a.forEach((opt, i) => {
+            html += `<button class="option-btn" onclick="verify(${i})">${opt}</button>`;
+        });
+        document.getElementById('options').innerHTML = html;
+    }
+
+    function verify(i) {
+        if(i === questions[current].c) {
+            alert("¡Correcto! Eres un historiador nato. ✨");
+            current++;
+            if(current < questions.length) loadQuiz();
+            else document.getElementById('quiz-ui').innerHTML = "<h3>¡Felicidades! Completaste el desafío de 10 preguntas. 🥇</h3>";
+        } else {
+            alert("¡Casi! Revisa tus apuntes e intenta de nuevo. 💡");
+        }
+    }
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
